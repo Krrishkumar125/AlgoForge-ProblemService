@@ -22,8 +22,12 @@ app.get('/ping', (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(PORT, async () => {
-    console.log(`Server started at PORT ${PORT} in ${NODE_ENV} environment`);
-    await connectToDB();
-    console.log("Successfully connected to DB");
-});
+if (require.main === module) {
+    app.listen(PORT, async () => {
+        console.log(`Server started at PORT ${PORT} in ${NODE_ENV} environment`);
+        await connectToDB();
+        console.log("Successfully connected to DB");
+    });
+}
+
+module.exports = app;
